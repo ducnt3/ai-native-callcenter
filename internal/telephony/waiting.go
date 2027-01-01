@@ -151,8 +151,8 @@ type stayPassage struct {
 // at at. An end has only whole seconds, so one in the second of the resume may be
 // of the passage before it. When the call knows that passage (known), the end is of
 // the resumed one when it is over already, or when the end has the joined time of
-// the resume and not of that passage (whose own end was never heard). Otherwise only a wait that was
-// given up can be resumed, and the end of such a wait has the time its own passage
+// the resume and not of that passage (whose own end was never heard). Otherwise
+// only a wait that was given up can be resumed, and the end of such a wait has the time its own passage
 // began, which tells. An end in an earlier second is never of the resumed passage.
 func (ev SwitchEvent) isSinceResume(at time.Time, known []stayPassage) bool {
 	left := ev.leftAt()
@@ -170,8 +170,8 @@ func (ev SwitchEvent) isSinceResume(at time.Time, known []stayPassage) bool {
 	}
 	if before != nil {
 		// The end of a wait that was never heard over can only be the resumed one's,
-	// when its joined time is that of the resume and not of the passage before.
-	return before.IsOver || sameJoin(ev.JoinedAt, at) && !sameJoin(ev.JoinedAt, before.JoinedAt)
+		// when its joined time is that of the resume and not of the passage before.
+		return before.IsOver || sameJoin(ev.JoinedAt, at) && !sameJoin(ev.JoinedAt, before.JoinedAt)
 	}
 	return sameJoin(ev.JoinedAt, at)
 }
